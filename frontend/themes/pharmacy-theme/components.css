@@ -1,0 +1,18 @@
+/* Pharmacy Theme Component Overrides */
+[part~="toolbar"] {
+  background-color: var(--lumo-primary-color-50pct);
+  border-bottom: 1px solid var(--lumo-contrast-10pct);
+}
+
+[part~="header"] h1 {
+  color: var(--lumo-primary-contrast-color);
+  margin: 0;
+}
+
+.vaadin-grid .row {
+  border-bottom: 1px solid var(--lumo-contrast-5pct);
+}
+
+.vaadin-button {
+  border-radius: 4px;
+}
