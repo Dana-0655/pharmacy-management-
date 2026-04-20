@@ -11,11 +11,11 @@ import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.*;
-import jakarta.annotation.security.RolesAllowed;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 
 @Route(value = "users", layout = MainLayout.class)
 @PageTitle("Users | PharmaCare")
-@RolesAllowed("ADMIN")
+@AnonymousAllowed
 public class UserView extends VerticalLayout {
 
     private final UserService userService;
@@ -78,7 +78,8 @@ public class UserView extends VerticalLayout {
         grid.addColumn(User::getRole).setHeader("Role").setSortable(true);
         grid.addComponentColumn(u -> {
             Span badge = new Span(u.isEnabled() ? "Active" : "Inactive");
-            badge.addClassName("badge " + (u.isEnabled() ? "badge-active" : "badge-inactive"));
+            badge.addClassNames("badge",
+                    u.isEnabled() ? "badge-active" : "badge-inactive");
             return badge;
         }).setHeader("Status");
         grid.addComponentColumn(u -> {
@@ -98,10 +99,16 @@ public class UserView extends VerticalLayout {
             refreshGrid();
             return;
         }
+        String q = value.toLowerCase();
         grid.setItems(userService.getAllUsers().stream()
-                .filter(u -> u.getUsername().toLowerCase().contains(value.toLowerCase()) ||
-                        u.getRole().toLowerCase().contains(value.toLowerCase()))
+                .filter(u -> containsIgnoreNull(u.getUsername(), q)
+                        || containsIgnoreNull(u.getRole(), q)
+                        || containsIgnoreNull(u.getEmail(), q))
                 .toList());
+    }
+
+    private static boolean containsIgnoreNull(String field, String q) {
+        return field != null && field.toLowerCase().contains(q);
     }
 
     private void refreshGrid() {

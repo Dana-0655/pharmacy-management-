@@ -5,12 +5,12 @@ import com.vaadin.flow.component.html.*;
 import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.router.*;
 import com.pharmacy.views.MainLayout;
-import jakarta.annotation.security.RolesAllowed;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 
 @Route(value = "dashboard", layout = MainLayout.class)
 @RouteAlias(value = "", layout = MainLayout.class)
 @PageTitle("Dashboard | PharmaCare")
-@RolesAllowed({ "ADMIN", "PHARMACIST", "CASHIER" })
+@AnonymousAllowed
 public class DashboardView extends VerticalLayout {
 
     public DashboardView(MedicineService medicineService,

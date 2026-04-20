@@ -13,11 +13,11 @@ import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.component.textfield.*;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.*;
-import jakarta.annotation.security.RolesAllowed;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 
 @Route(value = "categories", layout = MainLayout.class)
 @PageTitle("Categories | PharmaCare")
-@RolesAllowed({ "ADMIN", "PHARMACIST" })
+@AnonymousAllowed
 public class CategoryView extends VerticalLayout {
 
     private final CategoryService categoryService;

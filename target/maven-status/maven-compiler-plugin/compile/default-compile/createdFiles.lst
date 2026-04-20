@@ -1,4 +1,5 @@
 com\pharmacy\repository\UserRepository.class
+com\pharmacy\views\billing\BillingView$BillingHistoryTab.class
 com\pharmacy\entity\Category.class
 com\pharmacy\service\CustomerService.class
 com\pharmacy\service\UserService.class
@@ -17,6 +18,7 @@ com\pharmacy\repository\MedicineRepository.class
 com\pharmacy\repository\SaleRepository.class
 com\pharmacy\service\SaleService.class
 com\pharmacy\views\reports\ReportView.class
+com\pharmacy\HashGen.class
 com\pharmacy\views\category\CategoryView$CategoryFormDialog.class
 com\pharmacy\service\CategoryService.class
 com\pharmacy\views\suppliers\SupplierForm.class
@@ -25,6 +27,7 @@ com\pharmacy\views\MainLayout.class
 com\pharmacy\entity\SaleItem.class
 com\pharmacy\repository\CategoryRepository.class
 com\pharmacy\repository\SupplierRepository.class
+com\pharmacy\views\billing\BillingHistoryView.class
 com\pharmacy\entity\Sale.class
 com\pharmacy\views\billing\BillingView.class
 com\pharmacy\views\login\LoginView.class

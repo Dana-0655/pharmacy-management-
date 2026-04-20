@@ -1,110 +1,607 @@
-/* PharmaCare Global Theme
-   Premium Pharmacy Management System Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
-
-/* ─── Design Tokens ─────────────────────────────────── */
+/* ══════════════════════════════════
+   CSS VARIABLES
+══════════════════════════════════ */
 :root {
-    --color-primary: #1a7f5a;
-    --color-primary-light: #22a370;
-    --color-primary-dark: #145e42;
-    --color-secondary: #0e8fa3;
-    --color-accent: #f59e0b;
-    --color-danger: #ef4444;
-    --color-success: #22c55e;
-
-    --color-bg: #f0f4f2;
-    --color-surface: rgba(255, 255, 255, 0.75);
-    --color-surface-dark: rgba(255, 255, 255, 0.55);
-    --color-text: #1a2e24;
-    --color-text-muted: #6b7280;
-    --color-border: rgba(26, 127, 90, 0.15);
-
-    --glass-blur: blur(12px);
-    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
-
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-
-    --font-family: 'Outfit', system-ui, sans-serif;
+  --pharmacy-green        : #1B8A5A;
+  --pharmacy-green-dark   : #145A3C;
+  --pharmacy-green-light  : #D4EFDF;
+  --pharmacy-teal         : #17A589;
+  --pharmacy-teal-light   : #D0ECE7;
+  --pharmacy-blue         : #2E86C1;
+  --pharmacy-blue-light   : #D6EAF8;
+  --pharmacy-amber        : #F39C12;
+  --pharmacy-amber-light  : #FEF9E7;
+  --pharmacy-red          : #E74C3C;
+  --pharmacy-red-light    : #FDEDEC;
+  --pharmacy-white        : #FFFFFF;
+  --pharmacy-bg           : #EDF7F2;
+  --pharmacy-text-primary : #1A2E22;
+  --pharmacy-text-muted   : #5D7A6A;
+  --pharmacy-border       : #B2DFCF;
+  --pharmacy-shadow       : rgba(27,138,90,0.12);
+  --pharmacy-shadow-hover : rgba(27,138,90,0.25);
+  --radius-sm : 8px;
+  --radius-md : 12px;
+  --radius-lg : 18px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
 }
 
-/* ─── Global Reset ───────────────────────────────────── */
-* { box-sizing: border-box; }
-
-body {
-    font-family: var(--font-family);
-    background-color: var(--color-bg);
-    color: var(--color-text);
+/* ══════════════════════════════════
+   GLOBAL BASE + PHARMACY BACKGROUND
+══════════════════════════════════ */
+* {
+  font-family: 'Poppins', sans-serif !important;
+  box-sizing: border-box;
 }
 
-/* ─── Navigation / Sidebar ───────────────────────────── */
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border-radius: var(--radius-sm);
-    font-weight: 500;
-    color: var(--color-text-muted);
-    transition: background 0.2s, color 0.2s;
+body, html {
+  color: var(--pharmacy-text-primary) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh !important;
+
+  background-color: #EDF7F2 !important;
+
+  background-image:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(27,138,90,0.08) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(23,165,137,0.06) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(46,134,193,0.03) 0%,
+      transparent 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='none'/%3E%3Crect x='34' y='20' width='12' height='40' rx='3' fill='%231B8A5A' opacity='0.05'/%3E%3Crect x='20' y='34' width='40' height='12' rx='3' fill='%231B8A5A' opacity='0.05'/%3E%3C/svg%3E") !important;
+
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat !important;
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    80px 80px !important;
 }
 
-.nav-link:hover,
-.nav-link.active {
-    background: rgba(26, 127, 90, 0.12);
-    color: var(--color-primary);
+/* ══════════════════════════════════
+   APP LAYOUT CONTENT
+══════════════════════════════════ */
+vaadin-app-layout::part(content) {
+  background: transparent !important;
 }
 
-/* ─── Glassmorphic Cards ─────────────────────────────── */
-.glass-card {
-    background: var(--color-surface);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: var(--glass-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-    padding: 24px;
+/* ══════════════════════════════════
+   NAVBAR
+══════════════════════════════════ */
+vaadin-app-layout::part(navbar) {
+  background: linear-gradient(
+    135deg,
+    #145A3C 0%,
+    #1B8A5A 60%,
+    #17A589 100%
+  ) !important;
+  box-shadow: 0 4px 20px rgba(27,138,90,0.4) !important;
+  height: 68px !important;
+  padding: 0 1.5rem !important;
+  border-bottom: 2px solid rgba(255,255,255,0.15) !important;
 }
 
-/* ─── Buttons ────────────────────────────────────────── */
-.btn-primary {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: #fff;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 10px 20px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
+vaadin-drawer-toggle {
+  color: white !important;
 }
 
-.btn-primary:hover  { opacity: 0.92; transform: translateY(-1px); }
-.btn-primary:active { transform: translateY(0); }
-
-/* ─── Data Grid ──────────────────────────────────────── */
-.data-grid th {
-    background: rgba(26, 127, 90, 0.08);
-    font-weight: 600;
-    color: var(--color-primary-dark);
+/* ══════════════════════════════════
+   PHARMACARE TITLE
+══════════════════════════════════ */
+h1 {
+  color: white !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+  margin: 0 !important;
 }
 
-.data-grid tr:hover td {
-    background: rgba(26, 127, 90, 0.05);
+/* ══════════════════════════════════
+   DRAWER
+══════════════════════════════════ */
+vaadin-app-layout::part(drawer) {
+  background: rgba(255,255,255,0.97) !important;
+  border-right: 2px solid var(--pharmacy-border) !important;
+  box-shadow: 4px 0 20px var(--pharmacy-shadow) !important;
+  width: 260px !important;
 }
 
-/* ─── Status Badges ──────────────────────────────────── */
-.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-.badge-success { background: rgba(34, 197, 94, 0.15); color: #16a34a; }
-.badge-warning { background: rgba(245, 158, 11, 0.15); color: #b45309; }
-.badge-danger  { background: rgba(239, 68,  68, 0.15); color: #b91c1c; }
+/* ══════════════════════════════════
+   SIDE NAV
+══════════════════════════════════ */
+vaadin-side-nav {
+  padding: 1rem 0.75rem !important;
+}
 
-/* ─── Utility ────────────────────────────────────────── */
-.text-muted  { color: var(--color-text-muted); }
-.text-primary { color: var(--color-primary); }
-.mt-1 { margin-top: 4px; }   .mt-2 { margin-top: 8px; }
-.mt-3 { margin-top: 16px; }  .mt-4 { margin-top: 24px; }
+vaadin-side-nav-item::part(item) {
+  border-radius: var(--radius-md) !important;
+  margin-bottom: 4px !important;
+  padding: 0.65rem 1rem !important;
+  color: var(--pharmacy-text-primary) !important;
+  font-weight: 500 !important;
+  transition: var(--transition) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+vaadin-side-nav-item::part(item)::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 4px !important;
+  height: 100% !important;
+  background: var(--pharmacy-green) !important;
+  border-radius: 0 4px 4px 0 !important;
+  transform: scaleY(0) !important;
+  transition: transform 0.25s ease !important;
+}
+
+vaadin-side-nav-item:hover::part(item) {
+  background-color: var(--pharmacy-green-light) !important;
+  color: var(--pharmacy-green-dark) !important;
+  transform: translateX(5px) !important;
+}
+
+vaadin-side-nav-item:hover::part(item)::before {
+  transform: scaleY(1) !important;
+}
+
+vaadin-side-nav-item[active]::part(item) {
+  background: linear-gradient(
+    135deg,
+    var(--pharmacy-green-light),
+    var(--pharmacy-teal-light)
+  ) !important;
+  color: var(--pharmacy-green-dark) !important;
+  font-weight: 600 !important;
+}
+
+vaadin-side-nav-item[active]::part(item)::before {
+  transform: scaleY(1) !important;
+}
+
+/* ══════════════════════════════════
+   VIEW CONTAINER — GLASS EFFECT
+══════════════════════════════════ */
+.view-container {
+  background: rgba(237,247,242,0.85) !important;
+  backdrop-filter: blur(2px) !important;
+  padding: 1.5rem !important;
+  min-height: 100% !important;
+  animation: pageSlideUp 0.5s cubic-bezier(0.4,0,0.2,1) !important;
+}
+
+/* ══════════════════════════════════
+   DASHBOARD CARDS
+══════════════════════════════════ */
+.dashboard-card {
+  background: rgba(255,255,255,0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 4px 20px var(--pharmacy-shadow) !important;
+  border: 1px solid rgba(27,138,90,0.15) !important;
+  transition: var(--transition) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  flex: 1 !important;
+  min-width: 150px !important;
+}
+
+.dashboard-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 4px !important;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 12px 32px var(--pharmacy-shadow-hover) !important;
+  border-color: var(--pharmacy-green) !important;
+}
+
+.dashboard-card h3 {
+  color: var(--pharmacy-text-muted) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  margin: 0 0 0.5rem 0 !important;
+}
+
+.dashboard-card p {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+.card-green::before  {
+  background: linear-gradient(90deg,#1B8A5A,#17A589) !important;
+}
+.card-green p { color: #145A3C !important; }
+
+.card-blue::before   {
+  background: linear-gradient(90deg,#2E86C1,#5DADE2) !important;
+}
+.card-blue p  { color: #2E86C1 !important; }
+
+.card-amber::before  {
+  background: linear-gradient(90deg,#F39C12,#F8C471) !important;
+}
+.card-amber p { color: #D35400 !important; }
+
+.card-red::before    {
+  background: linear-gradient(90deg,#E74C3C,#F1948A) !important;
+}
+.card-red p   { color: #E74C3C !important; }
+
+/* ══════════════════════════════════
+   BUTTONS
+══════════════════════════════════ */
+vaadin-button[theme~="primary"] {
+  background: linear-gradient(
+    135deg,
+    var(--pharmacy-green),
+    var(--pharmacy-teal)
+  ) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px var(--pharmacy-shadow) !important;
+  transition: var(--transition) !important;
+}
+
+vaadin-button[theme~="primary"]:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 8px 20px var(--pharmacy-shadow-hover) !important;
+}
+
+vaadin-button[theme~="error"] {
+  background: linear-gradient(
+    135deg, #E74C3C, #C0392B
+  ) !important;
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+vaadin-button[theme~="error"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(231,76,60,0.35) !important;
+}
+
+vaadin-button[theme~="tertiary"] {
+  color: var(--pharmacy-green) !important;
+  border: 1.5px solid var(--pharmacy-border) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+  transition: var(--transition) !important;
+}
+
+vaadin-button[theme~="tertiary"]:hover {
+  background: var(--pharmacy-green-light) !important;
+  border-color: var(--pharmacy-green) !important;
+}
+
+/* ══════════════════════════════════
+   INPUTS
+══════════════════════════════════ */
+vaadin-text-field::part(input-field),
+vaadin-email-field::part(input-field),
+vaadin-password-field::part(input-field),
+vaadin-combo-box::part(input-field),
+vaadin-date-picker::part(input-field),
+vaadin-number-field::part(input-field),
+vaadin-text-area::part(input-field) {
+  border: 1.5px solid var(--pharmacy-border) !important;
+  border-radius: var(--radius-sm) !important;
+  background: white !important;
+  transition: var(--transition) !important;
+}
+
+vaadin-text-field:focus-within::part(input-field),
+vaadin-email-field:focus-within::part(input-field),
+vaadin-password-field:focus-within::part(input-field),
+vaadin-combo-box:focus-within::part(input-field),
+vaadin-date-picker:focus-within::part(input-field),
+vaadin-number-field:focus-within::part(input-field),
+vaadin-text-area:focus-within::part(input-field) {
+  border-color: var(--pharmacy-green) !important;
+  box-shadow: 0 0 0 3px rgba(27,138,90,0.15) !important;
+}
+
+vaadin-text-field::part(label),
+vaadin-email-field::part(label),
+vaadin-password-field::part(label),
+vaadin-combo-box::part(label),
+vaadin-date-picker::part(label),
+vaadin-number-field::part(label),
+vaadin-text-area::part(label) {
+  color: var(--pharmacy-text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.82rem !important;
+}
+
+/* ══════════════════════════════════
+   GRID
+══════════════════════════════════ */
+vaadin-grid {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--pharmacy-border) !important;
+  box-shadow: 0 4px 20px var(--pharmacy-shadow) !important;
+  background: rgba(255,255,255,0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  overflow: hidden !important;
+}
+
+vaadin-grid::part(header-cell) {
+  background: linear-gradient(
+    135deg, #145A3C, #1B8A5A
+  ) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 1rem !important;
+  border: none !important;
+}
+
+vaadin-grid::part(row):nth-child(even) {
+  background-color: rgba(212,239,223,0.3) !important;
+}
+
+vaadin-grid::part(row):hover {
+  background-color: var(--pharmacy-green-light) !important;
+  cursor: pointer !important;
+}
+
+vaadin-grid::part(cell) {
+  padding: 0.85rem 1rem !important;
+  border-bottom: 1px solid var(--pharmacy-border) !important;
+  color: var(--pharmacy-text-primary) !important;
+  font-size: 0.875rem !important;
+}
+
+/* ══════════════════════════════════
+   DIALOG — GLASS EFFECT
+══════════════════════════════════ */
+vaadin-dialog-overlay::part(overlay) {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18) !important;
+  border: 1px solid var(--pharmacy-border) !important;
+  background: rgba(255,255,255,0.98) !important;
+  backdrop-filter: blur(20px) !important;
+  animation: dialogSlideIn 0.4s
+    cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+
+vaadin-dialog-overlay::part(backdrop) {
+  background: rgba(20,90,60,0.35) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-header {
+  background: linear-gradient(
+    135deg, #145A3C, #1B8A5A
+  ) !important;
+  color: white !important;
+  padding: 1.25rem 1.5rem !important;
+  margin: -1rem -1rem 1.5rem -1rem !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.dialog-header h3 {
+  color: white !important;
+  margin: 0 !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+/* ══════════════════════════════════
+   NOTIFICATIONS
+══════════════════════════════════ */
+@keyframes slideInRight {
+  from { opacity:0; transform:translateX(60px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+vaadin-notification-container {
+  animation: slideInRight
+    0.4s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+
+vaadin-notification-card[theme~="success"]::part(overlay) {
+  background: linear-gradient(
+    135deg, #1B8A5A, #17A589
+  ) !important;
+  color: white !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 24px var(--pharmacy-shadow-hover) !important;
+  font-weight: 500 !important;
+}
+
+vaadin-notification-card[theme~="error"]::part(overlay) {
+  background: linear-gradient(
+    135deg, #E74C3C, #C0392B
+  ) !important;
+  color: white !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* ══════════════════════════════════
+   PAGE ANIMATIONS
+══════════════════════════════════ */
+@keyframes pageSlideUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity:0; transform:translateX(-24px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+@keyframes slideInDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.page-header {
+  animation: slideInLeft
+    0.5s cubic-bezier(0.4,0,0.2,1) 0.1s both !important;
+}
+
+.page-toolbar {
+  animation: slideInDown
+    0.5s cubic-bezier(0.4,0,0.2,1) 0.2s both !important;
+}
+
+.page-grid {
+  animation: fadeInUp
+    0.6s cubic-bezier(0.4,0,0.2,1) 0.3s both !important;
+}
+
+/* ══════════════════════════════════
+   BADGES
+══════════════════════════════════ */
+.badge {
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  display: inline-block !important;
+}
+
+.badge-active {
+  background: var(--pharmacy-green-light) !important;
+  color: var(--pharmacy-green-dark) !important;
+  border: 1px solid var(--pharmacy-green) !important;
+}
+
+.badge-inactive {
+  background: #F2F3F4 !important;
+  color: #717D7E !important;
+  border: 1px solid #D5D8DC !important;
+}
+
+.badge-low {
+  background: var(--pharmacy-amber-light) !important;
+  color: #B7770D !important;
+  border: 1px solid var(--pharmacy-amber) !important;
+}
+
+.badge-expiring {
+  background: var(--pharmacy-red-light) !important;
+  color: #A93226 !important;
+  border: 1px solid var(--pharmacy-red) !important;
+}
+
+/* ══════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pharmacy-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pharmacy-green);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pharmacy-green-dark);
+}
+
+/* ══════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════ */
+.login-view {
+  background: linear-gradient(
+    135deg,
+    #145A3C 0%,
+    #1B8A5A 50%,
+    #17A589 100%
+  ) !important;
+  min-height: 100vh !important;
+}
+
+.login-title {
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 1.8rem !important;
+  text-align: center !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+}
+
+.login-subtitle {
+  color: rgba(255,255,255,0.85) !important;
+  text-align: center !important;
+  font-size: 0.9rem !important;
+}
+
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-view vaadin-login-form::part(form) {
+  border-radius: 18px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25) !important;
+  padding: 2rem !important;
+  background: white !important;
+  animation: loginCardIn
+    0.6s cubic-bezier(0.34,1.56,0.64,1) !important;
+}

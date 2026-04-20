@@ -13,11 +13,11 @@ import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.*;
-import jakarta.annotation.security.RolesAllowed;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 
 @Route(value = "medicines", layout = MainLayout.class)
 @PageTitle("Medicines | PharmaCare")
-@RolesAllowed({ "ADMIN", "PHARMACIST" })
+@AnonymousAllowed
 public class MedicineView extends VerticalLayout {
 
     private final MedicineService medicineService;
@@ -102,10 +102,22 @@ public class MedicineView extends VerticalLayout {
             Span badge;
             if (m.getQuantity() <= 10) {
                 badge = new Span("Low Stock");
-                badge.addClassName("badge badge-low");
+                badge.getStyle()
+                    .set("background", "var(--lumo-error-color-10%)")
+                    .set("color", "var(--lumo-error-color)")
+                    .set("padding", "0.25rem 0.75rem")
+                    .set("border-radius", "1rem")
+                    .set("font-size", "0.75rem")
+                    .set("font-weight", "500");
             } else {
                 badge = new Span("In Stock");
-                badge.addClassName("badge badge-active");
+                badge.getStyle()
+                    .set("background", "var(--lumo-success-color-10%)")
+                    .set("color", "var(--lumo-success-color)")
+                    .set("padding", "0.25rem 0.75rem")
+                    .set("border-radius", "1rem")
+                    .set("font-size", "0.75rem")
+                    .set("font-weight", "500");
             }
             return badge;
         }).setHeader("Status");
@@ -152,3 +164,4 @@ public class MedicineView extends VerticalLayout {
                 : NotificationVariant.LUMO_ERROR);
     }
 }
+

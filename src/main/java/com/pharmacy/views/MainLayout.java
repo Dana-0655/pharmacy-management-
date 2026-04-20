@@ -10,7 +10,7 @@ import com.pharmacy.views.suppliers.SupplierView;
 import com.pharmacy.views.users.UserView;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
-import com.vaadin.flow.component.dependency.StyleSheet;
+import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -19,11 +19,10 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
-import com.vaadin.flow.router.ParentLayout;
-import com.vaadin.flow.router.RoutePrefix;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 
-@StyleSheet("./css/pharmacy-theme.css")
+
+@CssImport("./css/pharmacy-theme.css")
 @AnonymousAllowed
 public class MainLayout extends AppLayout {
 
@@ -36,8 +35,8 @@ public class MainLayout extends AppLayout {
         // Pharmacy cross logo
         Span logo = new Span();
         logo.getElement().setProperty("innerHTML",
-            "<svg width='36' height='36' viewBox='0 0 36 36'>" +
-            "<rect width='36' height='36' rx='10' fill='white' fill-opacity='0.2'/>" +
+            "<svg width='48' height='48' viewBox='0 0 36 36'>" +
+            "<rect width='36' height='36' rx='10' fill='white' fill-opacity='0.9'/>" +
             "<rect x='15' y='6' width='6' height='24' rx='3' fill='white'/>" +
             "<rect x='6' y='15' width='24' height='6' rx='3' fill='white'/>" +
             "</svg>"
@@ -46,9 +45,10 @@ public class MainLayout extends AppLayout {
         H1 title = new H1("PharmaCare");
         title.getStyle()
             .set("margin", "0")
-            .set("font-size", "1.2rem")
+            .set("font-size", "1.8rem")
             .set("color", "white")
-            .set("font-weight", "600");
+            .set("font-weight", "800")
+            .set("text-shadow", "0 2px 4px rgba(0,0,0,0.3)");
 
         HorizontalLayout brand = new HorizontalLayout(logo, title);
         brand.setAlignItems(FlexComponent.Alignment.CENTER);
@@ -62,7 +62,8 @@ public class MainLayout extends AppLayout {
             FlexComponent.Alignment.CENTER);
         header.setWidthFull();
         header.getStyle()
-            .set("padding", "0 1rem");
+            .set("padding", "0.75rem 1rem")
+            .set("background", "linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important");
 
         addToNavbar(header);
     }
@@ -90,7 +91,9 @@ public class MainLayout extends AppLayout {
         nav.addItem(new SideNavItem(
             "Customers",   CustomerView.class,   VaadinIcon.USERS.create()));
         nav.addItem(new SideNavItem(
-            "Billing",     BillingView.class,    VaadinIcon.INVOICE.create()));
+"Billing",     BillingView.class,    VaadinIcon.INVOICE.create()
+        ));
+
         nav.addItem(new SideNavItem(
             "Reports",     ReportView.class,     VaadinIcon.CHART.create()));
         nav.addItem(new SideNavItem(

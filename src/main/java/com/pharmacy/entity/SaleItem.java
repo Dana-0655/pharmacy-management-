@@ -14,20 +14,15 @@ public class SaleItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "sale_id", nullable = false)
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "sale_id")
     private Sale sale;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "medicine_id")
     private Medicine medicine;
 
-    @Column(nullable = false)
-    private Integer quantity = 1;
-
-    @Column(name = "unit_price", nullable = false)
-    private Double unitPrice = 0.0;
-
-    @Column(nullable = false)
-    private Double subtotal = 0.0;
+    private Integer quantity;
+    private Double unitPrice;
+    private Double subtotal;
 }
